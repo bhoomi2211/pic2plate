@@ -1,22 +1,32 @@
+const dotenv = require('dotenv');
+dotenv.config();
 const express = require('express');
 const app = express();
 const cors = require('cors');
-const dotenv = require('dotenv');
-const axios = require('axios');
+const mongoose = require('./connectiion'); // keep if that filename is correct
+const userRouter = require('./routes/UserRouter');
+const GeminiRouter = require('./routes/GeminiRouter');
+const TestRouter = require('./routes/TestRouter');
 
-dotenv.config();
+console.log("key", process.env.GEMINI_API_KEY);
 
+const port = 5000;
+
+// middlewares
 app.use(cors({
   origin: ["http://localhost:3000"]
 }));
+
 app.use(express.json());
 
-// ✅ Gemini Test API Route
+// register routes
+app.use('/user', userRouter);
+app.use('/api', GeminiRouter);
+app.use('/test', TestRouter);
 
-
-
-// ✅ Server Start
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log("Server started on port " + PORT);
+app.listen(port, () => {
+  console.log("server started");
 });
+
+
+
